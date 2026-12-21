@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CP Workbench</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2357c3a0'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%230c1016'%3ECP%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="/vendor/katex/katex.min.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">CP</span>
+        <span class="brand-name">Workbench</span>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="工具">
+        <button class="tab is-active" type="button" data-tool="problem">题面抓取</button>
+      </nav>
+      <span class="topbar-note">题号 → 链接 → Markdown → 形式化</span>
+      <button class="btn btn-ghost btn-danger topbar-action" id="shutdown-btn" type="button">
+        关闭工作台
+      </button>
+    </header>
+
+    <main class="main">
+      <section class="closed" id="closed" hidden>
+        <h2>工作台已关闭</h2>
+        <p>后台服务已停止，本页面的操作不会再生效。</p>
+        <p class="muted">
+          需要继续使用，在项目目录运行 <code>npm start</code>，然后刷新此页面。
+        </p>
+      </section>
+      <section class="card" id="tool-problem">
+        <form class="fetch-form" id="fetch-form" autocomplete="off" novalidate>
+          <label class="field-label" for="pid-input">题号</label>
+          <div class="field">
+            <span class="field-prefix">www.luogu.com.cn/problem/</span>
+            <input
+              class="pid-input"
+              id="pid-input"
+              name="pid"
+              type="text"
+              placeholder="P1002"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              aria-describedby="url-preview"
+            />
+            <button class="btn btn-primary" id="fetch-btn" type="submit">获取题面</button>
+          </div>
+          <div class="field-foot">
+            <a class="url-preview is-empty" id="url-preview">填入题号后自动拼接链接</a>
+            <div class="examples">
+              <span class="examples-label">示例</span>
+              <button class="chip" type="button" data-pid="P1002">P1002</button>
+              <button class="chip" type="button" data-pid="P3373">P3373</button>
+              <button class="chip" type="button" data-pid="B2001">B2001</button>
+              <button class="chip" type="button" data-pid="CF1A">CF1A</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="notice" id="notice" hidden></div>
+
+        <div class="history" id="history" hidden>
+          <span class="history-label">本地已存</span>
+          <div class="history-list" id="history-list"></div>
+          <span class="history-count" id="history-count"></span>
+        </div>
+
+        <div class="empty" id="empty">
+          <p>支持裸题号、小写题号，或直接粘贴 <code>luogu.com.cn/problem/P1002</code> 这类链接。</p>
+          <p class="muted">每份抓取到的题面都会按题号保存到 <code>data/problems/</code>，可离线回看。</p>
+        </div>
+
+        <article class="result" id="result" hidden>
+          <header class="result-head">
+            <div class="result-titles">
+              <h1 class="result-title" id="result-title"></h1>
+              <div class="meta" id="result-meta"></div>
+            </div>
+            <div class="result-actions">
+              <button class="btn btn-accent" id="formalize-btn" type="button">形式化题面</button>
+              <a class="btn btn-ghost" id="open-link" target="_blank" rel="noopener">打开原页</a>
+              <button class="btn btn-ghost" id="copy-btn" type="button">复制 Markdown</button>
+              <a class="btn btn-ghost" id="download-link">下载 .md</a>
+              <button class="btn btn-ghost" id="refresh-btn" type="button">重新抓取</button>
+              <button class="btn btn-ghost btn-danger" id="delete-btn" type="button" disabled>删除存档</button>
+            </div>
+          </header>
+
+          <div class="view-tabs">
+            <button class="view-tab is-active" type="button" data-view="preview">预览</button>
+            <button class="view-tab" type="button" data-view="source">Markdown</button>
+            <button class="view-tab" type="button" data-view="formalized" hidden>形式化</button>
+            <span class="view-meta" id="view-meta"></span>
+          </div>
+
+          <div class="view-markdown" id="view-preview"></div>
+          <pre class="view-source" id="view-source" hidden><code id="source-code"></code></pre>
+          <div class="view-markdown view-formalized" id="view-formalized" hidden></div>
+        </article>
+      </section>
+    </main>
+
+    <script defer src="/vendor/katex/katex.min.js"></script>
+    <script defer src="/vendor/katex/contrib/auto-render.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

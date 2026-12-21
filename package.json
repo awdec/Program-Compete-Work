@@ -1,0 +1,26 @@
+{
+  "name": "cpwork",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "竞赛工作台：输入题号拼接洛谷链接，抓取题面并导出 Markdown",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "katex": "^0.19.1",
+    "marked": "^18.3.0",
+    "sanitize-html": "^2.18.2",
+    "undici": "^8.14.0"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}
